@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Blog Posts - Zubair's Tech Blog</title>
+    <meta name="description" content="Browse all technical blog posts covering Intune, Azure, PowerShell, and automation topics">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Zubair's Tech Blog</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Intune</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/intune-device-management.html">Device Management</a></li>
+                            <li><a href="posts/intune-app-deployment.html">App Deployment</a></li>
+                            <li><a href="posts/intune-security-policies.html">Security Policies</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">PowerShell</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/powershell-automation.html">Automation Scripts</a></li>
+                            <li><a href="posts/powershell-intune.html">Intune Management</a></li>
+                            <li><a href="posts/powershell-azure.html">Azure Administration</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Azure</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/azure-active-directory.html">Azure AD</a></li>
+                            <li><a href="posts/azure-virtual-machines.html">Virtual Machines</a></li>
+                            <li><a href="posts/azure-storage.html">Storage Solutions</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Automation</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/automation-workflows.html">Workflow Automation</a></li>
+                            <li><a href="posts/automation-devops.html">DevOps Integration</a></li>
+                            <li><a href="posts/automation-best-practices.html">Best Practices</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="posts-hero">
+            <div class="container">
+                <div class="posts-hero-content">
+                    <h1 class="posts-title">All Blog Posts</h1>
+                    <p class="posts-description">
+                        Explore my collection of technical articles covering Intune, Azure, PowerShell, and automation topics. 
+                        Find practical guides, best practices, and real-world solutions for enterprise IT challenges.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="posts-filter">
+            <div class="container">
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Filter by Category:</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="intune">Intune</option>
+                            <option value="powershell">PowerShell</option>
+                            <option value="azure">Azure</option>
+                            <option value="automation">Automation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sortFilter">Sort by:</label>
+                        <select id="sortFilter" class="filter-select">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="title">Title A-Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="posts-list">
+            <div class="container">
+                <div class="posts-grid" id="postsGrid">
+                    <!-- Intune Posts -->
+                    <article class="post-card" data-category="intune" data-date="2024-11-15">
+                        <div class="post-image">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Mastering Intune Device Enrollment</h3>
+                            <p class="post-excerpt">A comprehensive guide to setting up and managing device enrollment in Microsoft Intune for enterprise environments.</p>
+                            <div class="post-meta">
+                                <span class="post-date">November 15, 2024</span>
+                                <span class="post-category">Intune</span>
+                            </div>
+                            <a href="posts/intune-device-enrollment.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="post-card" data-category="intune" data-date="2024-11-10">
+                        <div class="post-image">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Intune App Deployment Strategies</h3>
+                            <p class="post-excerpt">Learn the best practices for deploying applications through Microsoft Intune with minimal user impact.</p>
+                            <div class="post-meta">
+                                <span class="post-date">November 10, 2024</span>
+                                <span class="post-category">Intune</span>
+                            </div>
+                            <a href="posts/intune-app-deployment.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="post-card" data-category="intune" data-date="2024-11-05">
+                        <div class="post-image">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Intune Security Policies Deep Dive</h3>
+                            <p class="post-excerpt">Advanced security configurations and compliance policies to protect your enterprise devices.</p>
+                            <div class="post-meta">
+                                <span class="post-date">November 5, 2024</span>
+                                <span class="post-category">Intune</span>
+                            </div>
+                            <a href="posts/intune-security-policies.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- PowerShell Posts -->
+                    <article class="post-card" data-category="powershell" data-date="2024-10-28">
+                        <div class="post-image">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">PowerShell Automation for Azure AD</h3>
+                            <p class="post-excerpt">Learn how to automate Azure AD user management and reporting tasks using PowerShell scripts.</p>
+                            <div class="post-meta">
+                                <span class="post-date">October 28, 2024</span>
+                                <span class="post-category">PowerShell</span>
+                            </div>
+                            <a href="posts/powershell-azure-automation.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="post-card" data-category="powershell" data-date="2024-10-20">
+                        <div class="post-image">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Advanced PowerShell Automation Scripts</h3>
+                            <p class="post-excerpt">Create sophisticated automation solutions with PowerShell for enterprise IT management.</p>
+                            <div class="post-meta">
+                                <span class="post-date">October 20, 2024</span>
+                                <span class="post-category">PowerShell</span>
+                            </div>
+                            <a href="posts/powershell-automation.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- Azure Posts -->
+                    <article class="post-card" data-category="azure" data-date="2024-10-15">
+                        <div class="post-image">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Azure Security Best Practices</h3>
+                            <p class="post-excerpt">Essential security configurations and compliance strategies for Azure cloud environments.</p>
+                            <div class="post-meta">
+                                <span class="post-date">October 15, 2024</span>
+                                <span class="post-category">Azure</span>
+                            </div>
+                            <a href="posts/azure-security-best-practices.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="post-card" data-category="azure" data-date="2024-10-08">
+                        <div class="post-image">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Azure Virtual Machines Optimization</h3>
+                            <p class="post-excerpt">Optimize your Azure VM deployments for performance, cost, and reliability.</p>
+                            <div class="post-meta">
+                                <span class="post-date">October 8, 2024</span>
+                                <span class="post-category">Azure</span>
+                            </div>
+                            <a href="posts/azure-virtual-machines.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <!-- Automation Posts -->
+                    <article class="post-card" data-category="automation" data-date="2024-09-30">
+                        <div class="post-image">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Workflow Automation Strategies</h3>
+                            <p class="post-excerpt">Design and implement effective workflow automation solutions for enterprise processes.</p>
+                            <div class="post-meta">
+                                <span class="post-date">September 30, 2024</span>
+                                <span class="post-category">Automation</span>
+                            </div>
+                            <a href="posts/automation-workflows.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="post-card" data-category="automation" data-date="2024-09-22">
+                        <div class="post-image">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">DevOps Integration Best Practices</h3>
+                            <p class="post-excerpt">Integrate automation tools with DevOps pipelines for continuous delivery and deployment.</p>
+                            <div class="post-meta">
+                                <span class="post-date">September 22, 2024</span>
+                                <span class="post-category">Automation</span>
+                            </div>
+                            <a href="posts/automation-devops.html" class="read-more">Read More</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="load-more-section">
+                    <button class="btn btn-primary" id="loadMoreBtn">Load More Posts</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Connect With Me</h3>
+                    <div class="social-links">
+                        <a href="https://github.com/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <a href="documents/resume.pdf" target="_blank" class="social-link">
+                            <i class="fas fa-file-pdf"></i>
+                            Resume
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="posts.html">Blog Posts</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="posts/intune.html">Intune</a></li>
+                        <li><a href="posts/powershell.html">PowerShell</a></li>
+                        <li><a href="posts/azure.html">Azure</a></li>
+                        <li><a href="posts/automation.html">Automation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zubair's Tech Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/posts.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intune App Deployment - Zubair's Tech Blog</title>
+    <meta name="description" content="Learn the best practices for deploying applications through Microsoft Intune with minimal user impact">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Zubair's Tech Blog</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active">Intune</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="intune-device-enrollment.html">Device Enrollment</a></li>
+                            <li><a href="intune-device-management.html">Device Management</a></li>
+                            <li><a href="intune-security-policies.html">Security Policies</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">PowerShell</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="powershell-automation.html">Automation Scripts</a></li>
+                            <li><a href="powershell-intune.html">Intune Management</a></li>
+                            <li><a href="powershell-azure.html">Azure Administration</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Azure</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="azure-active-directory.html">Azure AD</a></li>
+                            <li><a href="azure-virtual-machines.html">Virtual Machines</a></li>
+                            <li><a href="azure-storage.html">Storage Solutions</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Automation</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="automation-workflows.html">Workflow Automation</a></li>
+                            <li><a href="automation-devops.html">DevOps Integration</a></li>
+                            <li><a href="automation-best-practices.html">Best Practices</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../about.html" class="nav-link">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <article class="blog-post">
+            <div class="container">
+                <header class="post-header">
+                    <div class="post-meta">
+                        <span class="post-category">Intune</span>
+                        <span class="post-date">November 10, 2024</span>
+                        <span class="reading-time">6 min read</span>
+                    </div>
+                    <h1 class="post-title">Intune App Deployment Strategies</h1>
+                    <p class="post-excerpt">
+                        Learn the best practices for deploying applications through Microsoft Intune with minimal user impact and maximum efficiency.
+                    </p>
+                </header>
+
+                <div class="post-content">
+                    <div class="post-image">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+
+                    <section class="post-section">
+                        <h2>Overview</h2>
+                        <p>
+                            Application deployment is a critical component of device management in Microsoft Intune. This guide covers proven strategies for successful app deployment with minimal user disruption.
+                        </p>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Deployment Methods</h2>
+                        <p>Intune offers several deployment methods:</p>
+                        <ul>
+                            <li><strong>Required:</strong> Automatically installs on targeted devices</li>
+                            <li><strong>Available:</strong> Users can install from Company Portal</li>
+                            <li><strong>Uninstall:</strong> Removes the application from devices</li>
+                        </ul>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Best Practices</h2>
+                        <div class="best-practices">
+                            <div class="practice-item">
+                                <h4><i class="fas fa-users"></i> User Communication</h4>
+                                <p>Always inform users about upcoming app deployments and provide clear instructions.</p>
+                            </div>
+                            
+                            <div class="practice-item">
+                                <h4><i class="fas fa-chart-line"></i> Gradual Rollout</h4>
+                                <p>Deploy to pilot groups first, then gradually expand to larger audiences.</p>
+                            </div>
+                            
+                            <div class="practice-item">
+                                <h4><i class="fas fa-clock"></i> Timing Strategy</h4>
+                                <p>Schedule deployments during off-peak hours to minimize business impact.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>PowerShell Automation</h2>
+                        <p>Automate app deployment monitoring with PowerShell:</p>
+                        <div class="code-block">
+                            <pre><code># Get app deployment status
+Get-IntuneMobileApp -Filter "displayName eq 'Your App Name'"
+
+# Monitor installation status
+Get-IntuneMobileAppInstallationStatus -MobileAppId "your-app-id"</code></pre>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="post-navigation">
+                    <div class="nav-links">
+                        <a href="intune-device-enrollment.html" class="nav-link-prev">
+                            <i class="fas fa-arrow-left"></i>
+                            Previous: Device Enrollment
+                        </a>
+                        <a href="intune-security-policies.html" class="nav-link-next">
+                            Next: Security Policies
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="post-author">
+                    <div class="author-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Written by Zubair</h4>
+                        <p>Intune MDM Consultant with extensive experience in enterprise app deployment strategies.</p>
+                        <div class="author-links">
+                            <a href="../about.html">About Me</a>
+                            <a href="../contact.html">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Connect With Me</h3>
+                    <div class="social-links">
+                        <a href="https://github.com/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <a href="../documents/resume.pdf" target="_blank" class="social-link">
+                            <i class="fas fa-file-pdf"></i>
+                            Resume
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../about.html">About Me</a></li>
+                        <li><a href="../posts.html">Blog Posts</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="intune.html">Intune</a></li>
+                        <li><a href="powershell.html">PowerShell</a></li>
+                        <li><a href="azure.html">Azure</a></li>
+                        <li><a href="automation.html">Automation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zubair's Tech Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

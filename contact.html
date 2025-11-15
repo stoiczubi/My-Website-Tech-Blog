@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - Zubair's Tech Blog</title>
+    <meta name="description" content="Get in touch with Zubair, Intune MDM Consultant. Connect for collaboration, consulting, or technical discussions.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Zubair's Tech Blog</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Intune</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/intune-device-management.html">Device Management</a></li>
+                            <li><a href="posts/intune-app-deployment.html">App Deployment</a></li>
+                            <li><a href="posts/intune-security-policies.html">Security Policies</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">PowerShell</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/powershell-automation.html">Automation Scripts</a></li>
+                            <li><a href="posts/powershell-intune.html">Intune Management</a></li>
+                            <li><a href="posts/powershell-azure.html">Azure Administration</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Azure</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/azure-active-directory.html">Azure AD</a></li>
+                            <li><a href="posts/azure-virtual-machines.html">Virtual Machines</a></li>
+                            <li><a href="posts/azure-storage.html">Storage Solutions</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Automation</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="posts/automation-workflows.html">Workflow Automation</a></li>
+                            <li><a href="posts/automation-devops.html">DevOps Integration</a></li>
+                            <li><a href="posts/automation-best-practices.html">Best Practices</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link active">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="contact-hero">
+            <div class="container">
+                <div class="contact-hero-content">
+                    <h1 class="contact-title">Get In Touch</h1>
+                    <p class="contact-subtitle">Let's discuss your project, collaboration opportunities, or technical challenges</p>
+                    <p class="contact-description">
+                        I'm always interested in connecting with fellow professionals, discussing new technologies, and exploring collaboration opportunities. Whether you need consulting services, want to discuss a project, or simply have questions about Intune, Azure, or PowerShell, I'd love to hear from you.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-content">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-form-section">
+                        <h2 class="section-title">Send Me a Message</h2>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a topic</option>
+                                    <option value="consulting">Consulting Services</option>
+                                    <option value="collaboration">Collaboration Opportunity</option>
+                                    <option value="technical">Technical Question</option>
+                                    <option value="speaking">Speaking Engagement</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Message *</label>
+                                <textarea id="message" name="message" rows="6" required placeholder="Please provide details about your inquiry..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                        <div class="form-status" id="formStatus"></div>
+                    </div>
+                    
+                    <div class="contact-info-section">
+                        <h2 class="section-title">Contact Information</h2>
+                        
+                        <div class="contact-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Email</h4>
+                                    <p>zubair@techblog.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Location</h4>
+                                    <p>Available for remote work and consulting</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Response Time</h4>
+                                    <p>Typically within 24-48 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-profiles">
+                            <h3>Connect With Me</h3>
+                            <div class="social-links-vertical">
+                                <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link-vertical">
+                                    <i class="fab fa-linkedin"></i>
+                                    LinkedIn Profile
+                                </a>
+                                <a href="https://github.com/yourusername" target="_blank" class="social-link-vertical">
+                                    <i class="fab fa-github"></i>
+                                    GitHub Repositories
+                                </a>
+                                <a href="documents/resume.pdf" target="_blank" class="social-link-vertical">
+                                    <i class="fas fa-file-pdf"></i>
+                                    Download Resume
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-overview">
+            <div class="container">
+                <h2 class="section-title">Services I Offer</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Consulting</h3>
+                        <p>Expert guidance on Intune deployment, Azure architecture, and automation strategies for your organization.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Implementation</h3>
+                        <p>Hands-on assistance with deploying and configuring Microsoft 365, Intune, and Azure solutions.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Training</h3>
+                        <p>Customized training sessions for your IT team on Intune, PowerShell, and Azure best practices.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Automation</h3>
+                        <p>Development of PowerShell scripts and automation solutions to streamline your IT operations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Connect With Me</h3>
+                    <div class="social-links">
+                        <a href="https://github.com/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <a href="documents/resume.pdf" target="_blank" class="social-link">
+                            <i class="fas fa-file-pdf"></i>
+                            Resume
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="posts.html">Blog Posts</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="posts/intune.html">Intune</a></li>
+                        <li><a href="posts/powershell.html">PowerShell</a></li>
+                        <li><a href="posts/azure.html">Azure</a></li>
+                        <li><a href="posts/automation.html">Automation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zubair's Tech Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+</html>

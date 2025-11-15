@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerShell Automation for Azure AD - Zubair's Tech Blog</title>
+    <meta name="description" content="Learn how to automate Azure AD user management and reporting tasks using PowerShell scripts">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Zubair's Tech Blog</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Intune</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="intune-device-enrollment.html">Device Enrollment</a></li>
+                            <li><a href="intune-app-deployment.html">App Deployment</a></li>
+                            <li><a href="intune-security-policies.html">Security Policies</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active">PowerShell</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="powershell-automation.html">Automation Scripts</a></li>
+                            <li><a href="powershell-intune.html">Intune Management</a></li>
+                            <li><a href="powershell-azure.html">Azure Administration</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Azure</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="azure-active-directory.html">Azure AD</a></li>
+                            <li><a href="azure-virtual-machines.html">Virtual Machines</a></li>
+                            <li><a href="azure-storage.html">Storage Solutions</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Automation</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="automation-workflows.html">Workflow Automation</a></li>
+                            <li><a href="automation-devops.html">DevOps Integration</a></li>
+                            <li><a href="automation-best-practices.html">Best Practices</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../about.html" class="nav-link">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <article class="blog-post">
+            <div class="container">
+                <header class="post-header">
+                    <div class="post-meta">
+                        <span class="post-category">PowerShell</span>
+                        <span class="post-date">October 28, 2024</span>
+                        <span class="reading-time">10 min read</span>
+                    </div>
+                    <h1 class="post-title">PowerShell Automation for Azure AD</h1>
+                    <p class="post-excerpt">
+                        Learn how to automate Azure AD user management and reporting tasks using PowerShell scripts for efficient enterprise administration.
+                    </p>
+                </header>
+
+                <div class="post-content">
+                    <div class="post-image">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+
+                    <section class="post-section">
+                        <h2>Introduction</h2>
+                        <p>
+                            Azure Active Directory administration can be time-consuming when done manually. PowerShell provides powerful automation capabilities that can streamline user management, reporting, and bulk operations in Azure AD.
+                        </p>
+                        <p>
+                            In this comprehensive guide, we'll explore essential PowerShell cmdlets, automation scripts, and best practices for managing Azure AD efficiently.
+                        </p>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Prerequisites</h2>
+                        <p>Before we begin, ensure you have:</p>
+                        <ul>
+                            <li>Azure AD PowerShell module installed</li>
+                            <li>Appropriate administrative permissions</li>
+                            <li>Understanding of basic PowerShell concepts</li>
+                            <li>Azure AD tenant configured</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <pre><code># Install the AzureAD module
+Install-Module -Name AzureAD -Force -AllowClobber
+
+# Connect to Azure AD
+Connect-AzureAD</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>User Management Automation</h2>
+                        <h3>Bulk User Creation</h3>
+                        <p>Create multiple users from a CSV file:</p>
+                        <div class="code-block">
+                            <pre><code># Import users from CSV
+$users = Import-Csv -Path "C:\new-users.csv"
+
+foreach ($user in $users) {
+    $PasswordProfile = New-Object -TypeName Microsoft.Open.AzureAD.Model.PasswordProfile
+    $PasswordProfile.Password = $user.Password
+    $PasswordProfile.ForceChangePasswordNextLogin = $true
+    
+    New-AzureADUser -DisplayName $user.DisplayName `
+        -UserPrincipalName $user.UPN `
+        -GivenName $user.FirstName `
+        -Surname $user.LastName `
+        -PasswordProfile $PasswordProfile `
+        -AccountEnabled $true
+    
+    Write-Host "Created user: $($user.DisplayName)"
+}</code></pre>
+                        </div>
+
+                        <h3>User License Assignment</h3>
+                        <p>Automate license assignments based on user attributes:</p>
+                        <div class="code-block">
+                            <pre><code># Get license SKU
+$license = Get-AzureADSubscribedSku | Where-Object {$_.SkuPartNumber -eq "ENTERPRISEPREMIUM"}
+$licenseSku = $license.SkuId
+
+# Assign licenses to users in specific department
+$users = Get-AzureADUser -Filter "Department eq 'IT'"
+foreach ($user in $users) {
+    Set-AzureADUserLicense -ObjectId $user.ObjectId -AssignedLicenses @{SkuId = $licenseSku}
+    Write-Host "Assigned license to: $($user.DisplayName)"
+}</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Reporting and Analytics</h2>
+                        <h3>User Activity Reports</h3>
+                        <p>Generate comprehensive user activity reports:</p>
+                        <div class="code-block">
+                            <pre><code># Get all users with last login date
+$users = Get-AzureADUser -All $true
+$userReport = @()
+
+foreach ($user in $users) {
+    $lastLogon = Get-AzureADAuditSignInLogs -Filter "userPrincipalName eq '$($user.UserPrincipalName)'" -Top 1
+    
+    $userInfo = [PSCustomObject]@{
+        DisplayName = $user.DisplayName
+        UserPrincipalName = $user.UserPrincipalName
+        LastSignInDate = if($lastLogon) { $lastLogon.CreatedDateTime } else { "Never" }
+        AccountEnabled = $user.AccountEnabled
+        Department = $user.Department
+    }
+    
+    $userReport += $userInfo
+}
+
+# Export to CSV
+$userReport | Export-Csv -Path "AzureAD_User_Report.csv" -NoTypeInformation</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Group Management</h2>
+                        <h3>Dynamic Group Creation</h3>
+                        <p>Create dynamic groups based on user attributes:</p>
+                        <div class="code-block">
+                            <pre><code># Create dynamic group for managers
+New-AzureADMSGroup -DisplayName "All Managers" `
+    -Description "Dynamic group containing all managers" `
+    -MailEnabled $false `
+    -SecurityEnabled $true `
+    -MailNickname "AllManagers" `
+    -GroupTypes @("DynamicMembership") `
+    -MembershipRule "(user.jobTitle -contains "Manager")" `
+    -MembershipRuleProcessingState "On"</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Security and Compliance</h2>
+                        <h3>Conditional Policy Management</h3>
+                        <p>Automate conditional access policy deployment:</p>
+                        <div class="code-block">
+                            <pre><code># Create conditional access policy for MFA
+$conditions = New-Object -TypeName Microsoft.Open.MSGraph.Model.ConditionalAccessConditionSet
+$conditions.Applications = New-Object -TypeName Microsoft.Open.MSGraph.Model.ConditionalAccessApplicationCondition
+$conditions.Applications.IncludeApplications = "All"
+
+$conditions.Users = New-Object -TypeName Microsoft.Open.MSGraph.Model.ConditionalAccessUserCondition
+$conditions.Users.IncludeUsers = "All"
+
+$controls = New-Object -TypeName Microsoft.Open.MSGraph.Model.ConditionalAccessGrantControls
+$controls._Operator = "OR"
+$controls.BuiltInControls = @("Mfa")
+
+New-AzureADMSConditionalAccessPolicy -DisplayName "Require MFA for All Users" `
+    -State "Enabled" `
+    -Conditions $conditions `
+    -GrantControls $controls</code></pre>
+                        </div>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Best Practices</h2>
+                        <div class="best-practices">
+                            <div class="practice-item">
+                                <h4><i class="fas fa-shield-alt"></i> Security First</h4>
+                                <p>Always use least-privilege accounts for automation and store credentials securely.</p>
+                            </div>
+                            
+                            <div class="practice-item">
+                                <h4><i class="fas fa-code-branch"></i> Version Control</h4>
+                                <p>Keep your PowerShell scripts in version control and document changes thoroughly.</p>
+                            </div>
+                            
+                            <div class="practice-item">
+                                <h4><i class="fas fa-chart-line"></i> Error Handling</h4>
+                                <p>Implement comprehensive error handling and logging in all automation scripts.</p>
+                            </div>
+                            
+                            <div class="practice-item">
+                                <h4><i class="fas fa-clock"></i> Scheduled Execution</h4>
+                                <p>Use Azure Automation or Task Scheduler for running scripts at optimal times.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="post-section">
+                        <h2>Conclusion</h2>
+                        <p>
+                            PowerShell automation for Azure AD significantly reduces administrative overhead and ensures consistent management practices. By implementing the scripts and best practices outlined in this guide, you can streamline your Azure AD administration and focus on strategic initiatives.
+                        </p>
+                        <p>
+                            Remember to test all scripts in a development environment before deploying to production, and always maintain proper documentation for your automation solutions.
+                        </p>
+                    </section>
+                </div>
+
+                <div class="post-navigation">
+                    <div class="nav-links">
+                        <a href="powershell-automation.html" class="nav-link-prev">
+                            <i class="fas fa-arrow-left"></i>
+                            Previous: Automation Scripts
+                        </a>
+                        <a href="powershell-intune.html" class="nav-link-next">
+                            Next: Intune Management
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="post-author">
+                    <div class="author-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Written by Zubair</h4>
+                        <p>PowerShell automation expert with extensive experience in Azure AD management and enterprise scripting.</p>
+                        <div class="author-links">
+                            <a href="../about.html">About Me</a>
+                            <a href="../contact.html">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Connect With Me</h3>
+                    <div class="social-links">
+                        <a href="https://github.com/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <a href="../documents/resume.pdf" target="_blank" class="social-link">
+                            <i class="fas fa-file-pdf"></i>
+                            Resume
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../about.html">About Me</a></li>
+                        <li><a href="../posts.html">Blog Posts</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="intune.html">Intune</a></li>
+                        <li><a href="powershell.html">PowerShell</a></li>
+                        <li><a href="azure.html">Azure</a></li>
+                        <li><a href="automation.html">Automation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zubair's Tech Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
